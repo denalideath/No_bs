@@ -12,8 +12,8 @@ export const migrationSources = [
   },
   {
     id: "crm",
-    title: "Another CRM",
-    body: "If your current CRM can export to a spreadsheet, we can almost always move it. We'll check what your plan allows before you commit.",
+    title: "Another FSM or CRM",
+    body: "If your current system can export to a spreadsheet, we can almost always move it. We'll check what your plan allows before you commit.",
   },
   {
     id: "phone",
@@ -60,8 +60,8 @@ export const migrationLimits = [
     body: "These can't be copied between systems. We rebuild the ones that matter to you during setup.",
   },
   {
-    title: "Email threads stored inside your old CRM",
-    body: "Many CRMs don't export them. We bring what the export includes. Your connected inbox picks up everything from launch day.",
+    title: "Email threads stored inside your old system",
+    body: "Many systems don't export them. We bring what the export includes. Your connected inbox picks up everything from launch day.",
   },
   {
     title: "Reports and dashboards",

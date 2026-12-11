@@ -38,7 +38,7 @@ export function Logo({
       <LogoMark />
       <span
         className={cn(
-          "font-display text-xl font-bold tracking-tight",
+          "font-display text-[0.95rem] leading-[1.1] font-bold tracking-tight sm:text-xl",
           invert ? "text-white" : "text-ink",
         )}
       >

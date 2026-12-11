@@ -18,7 +18,7 @@ export async function generateMetadata({
   const industry = getIndustry(slug);
   if (!industry) return {};
   return {
-    title: `CRM for ${industry.name}`,
+    title: `Field service software for ${industry.name}`,
     description: `${industry.headline} ${industry.intro}`,
   };
 }
@@ -54,7 +54,7 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
   return (
     <>
       <PageHero
-        eyebrow={`CRM for ${industry.trade}`}
+        eyebrow={`Field service software for ${industry.trade}`}
         title={industry.headline}
         intro={industry.intro}
       >
@@ -136,7 +136,7 @@ async function IndustryContent({ params }: Pick<PageProps<"/industries/[slug]">,
 
       <CtaBand
         location={`industry-${industry.slug}-cta`}
-        title={`See your ${industry.name.toLowerCase()} business in the CRM.`}
+        title={`See your ${industry.name.toLowerCase()} business in your own FSM.`}
       />
     </>
   );

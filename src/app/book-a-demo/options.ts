@@ -1,5 +1,6 @@
 /** Shared between the booking form (client) and its server action. */
 export const industryOptions = [
+  "Irrigation",
   "Roofing",
   "Plumbing",
   "HVAC",
@@ -14,7 +15,7 @@ export const teamSizeOptions = ["Just me", "2–5", "6–10", "11–25", "26+"] 
 export const currentSystemOptions = [
   { value: "spreadsheets", label: "Spreadsheets" },
   { value: "paper", label: "Paper, texts or memory" },
-  { value: "crm", label: "Another CRM" },
+  { value: "crm", label: "Another FSM or CRM" },
   { value: "mix", label: "A mix of everything" },
 ] as const;
 

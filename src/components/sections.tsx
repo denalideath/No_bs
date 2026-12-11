@@ -173,7 +173,7 @@ export function ConversionPaths({
 
 export function CtaBand({
   title = "See how your business would look in it.",
-  intro = "Book a 30-minute working session. Tell us how you run things, and we'll show you the CRM set up your way, with a straight answer on timeline and price.",
+  intro = "Book a 30-minute working session. Tell us how you run things, and we'll show you an FSM set up your way, with a straight answer on timeline and price.",
   location,
 }: {
   title?: string;
@@ -231,7 +231,7 @@ export function Faq({ items }: { items: { q: string; a: ReactNode }[] }) {
 
 /**
  * A small, honest note used where the strategy says a claim must be proven
- * before it's made (integrations, migration scope, pricing).
+ * before it's made (integrations, migration scope).
  */
 export function HonestNote({ title, children }: { title: string; children: ReactNode }) {
   return (

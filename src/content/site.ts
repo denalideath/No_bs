@@ -2,20 +2,20 @@
  * Site-wide settings. Change the brand name, contact details and CTA wording here.
  */
 export const site = {
-  name: "NO BS",
-  descriptor: "CRM for service businesses",
+  name: "Service as a Software",
+  descriptor: "Field service management software",
   description:
-    "Simple, affordable customer management for service businesses—with your data moved over, your existing tools connected, and your team trained. Get up and running in as little as one week.",
+    "Custom field service management software, built around the way your business actually works. Your workflows, your people and your processes, all in one platform.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   // 555-01xx numbers are reserved for fiction. Replace with the real support line.
   phone: "(555) 010-0142",
   supportHours: "Mon–Fri, 7am–6pm",
-  supportLine: "All the CRM you need. None of the setup headaches.",
+  supportLine: "The FSM components you need. None of the stuff you don't.",
   copyrightYear: 2026,
 } as const;
 
 export const ctas = {
-  primary: { label: "See Your CRM Come to Life", href: "/book-a-demo" },
+  primary: { label: "See What We Can Build for You", href: "/book-a-demo" },
   secondary: { label: "See How It Works", href: "/how-it-works" },
 } as const;
 
@@ -25,7 +25,6 @@ export const mainNav = [
   { label: "Integrations", href: "/integrations" },
   { label: "Switching", href: "/switching" },
   { label: "Industries", href: "/industries" },
-  { label: "Pricing", href: "/pricing" },
 ] as const;
 
 export const footerNav = [
@@ -34,7 +33,6 @@ export const footerNav = [
     links: [
       { label: "Features", href: "/features" },
       { label: "Integrations", href: "/integrations" },
-      { label: "Pricing", href: "/pricing" },
     ],
   },
   {
@@ -48,6 +46,7 @@ export const footerNav = [
   {
     heading: "Who it's for",
     links: [
+      { label: "Irrigation", href: "/industries/irrigation" },
       { label: "Roofing", href: "/industries/roofing" },
       { label: "Plumbing", href: "/industries/plumbing" },
       { label: "HVAC", href: "/industries/hvac" },
@@ -64,22 +63,22 @@ export const footerNav = [
 export const conversionPaths = [
   {
     id: "new",
-    audience: "New to CRM",
+    audience: "New to field service software",
     situation: "We run on spreadsheets, paper, texts and memory.",
-    offer: "See your first CRM built around your business.",
-    cta: "Show me my CRM",
+    offer: "See your first FSM built around your business.",
+    cta: "Show me my FSM",
   },
   {
     id: "switching",
-    audience: "Unhappy with your current CRM",
-    situation: "We have a CRM. It just isn't working for us.",
-    offer: "Get a CRM switching assessment.",
+    audience: "Unhappy with your current FSM",
+    situation: "We have an FSM. It just isn't working for us.",
+    offer: "Get an FSM switching assessment.",
     cta: "Get my assessment",
   },
   {
     id: "comparing",
     audience: "Comparing options",
-    situation: "We're weighing up a few CRMs right now.",
+    situation: "We're weighing up a few FSMs right now.",
     offer: "See what your first week looks like.",
     cta: "Show me week one",
   },

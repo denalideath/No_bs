@@ -21,19 +21,19 @@ const body = Figtree({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Finally, a CRM that works the way you do`,
+    default: `${site.name} | Your business. Your way. Your software.`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: "Finally, a CRM that works the way you do.",
+    title: "Your business. Your way. Your software.",
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Finally, a CRM that works the way you do.",
+    title: "Your business. Your way. Your software.",
     description: site.description,
   },
 };
