@@ -15,7 +15,7 @@ import { migrationLimits, migrationSources, migrationSteps, whatMoves } from "@/
 export const metadata: Metadata = {
   title: "Switching & migration: we move your data with you",
   description:
-    "Moving from spreadsheets, paper or another CRM? We clean up your data, move it over and check it with you before you go live. Here's what moves, and what doesn't.",
+    "Moving from spreadsheets, paper or other software? We clean up your data, move it over and check it with you before you go live. Here's what moves, and what doesn't.",
 };
 
 const sourceIcons = {
@@ -26,7 +26,7 @@ const sourceIcons = {
 
 const faqs = [
   {
-    q: "Do I have to cancel my old CRM first?",
+    q: "Do I have to cancel my old software first?",
     a: "No, and we'd recommend you don't. Keep it until you're comfortable. Most people keep read-only access for a month or two, just in case.",
   },
   {
@@ -54,7 +54,7 @@ export default function SwitchingPage() {
       <PageHero
         eyebrow="Switching & migration"
         title="Moving your data is the scary part. So we do it with you."
-        intro="Whether you're coming from spreadsheets, paper or another CRM, we clean up your data, move it over and check it with you before anything goes live."
+        intro="Whether you're coming from spreadsheets, paper or other software, we clean up your data, move it over and check it with you before anything goes live."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="/book-a-demo?path=switching" size="lg" track="switching-hero:assessment" arrow>
@@ -129,7 +129,7 @@ export default function SwitchingPage() {
               id="limits-heading"
               eyebrow="Honest limits"
               title="What doesn't come across, and what we do instead."
-              intro="Every CRM switch has limits. We'd rather you hear them from us now than discover them later."
+              intro="Every software switch has limits. We'd rather you hear them from us now than discover them later."
             />
           </div>
           <ul className="space-y-4">
@@ -151,8 +151,8 @@ export default function SwitchingPage() {
           <SectionHeading
             id="assessment-heading"
             invert
-            eyebrow="Unhappy with your current CRM?"
-            title="Get a CRM switching assessment."
+            eyebrow="Unhappy with your current FSM?"
+            title="Get an FSM switching assessment."
             intro="We'll look at your current setup with you and tell you exactly what moves, what doesn't, how long it takes and what it costs. Free, and you're under no obligation."
           />
           <div className="rounded-2xl bg-white/5 p-6 ring-1 ring-white/15">
@@ -183,7 +183,7 @@ export default function SwitchingPage() {
           <div>
             <SectionHeading id="faq-heading" eyebrow="Questions" title="Common questions about switching." />
             <div className="mt-6">
-              <TextLink href="/pricing#setup">What the launch package includes</TextLink>
+              <TextLink href="/how-it-works">See the full day-by-day plan</TextLink>
             </div>
           </div>
           <Faq items={faqs} />

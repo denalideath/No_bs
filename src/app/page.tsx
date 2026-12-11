@@ -2,19 +2,19 @@ import Link from "next/link";
 import {
   ArrowRight,
   BadgeDollarSign,
-  CalendarX2,
+  CalendarClock,
   Check,
-  ClipboardList,
-  DatabaseZap,
-  FileWarning,
   GraduationCap,
   Handshake,
-  LifeBuoy,
-  PhoneMissed,
-  Plug,
+  HardHat,
+  Hourglass,
+  LayoutDashboard,
+  Receipt,
   Shapes,
-  SlidersHorizontal,
+  TrendingDown,
   UserRound,
+  Users,
+  Workflow,
   X,
 } from "lucide-react";
 import { HeroVisual } from "@/components/product/hero-visual";
@@ -42,52 +42,52 @@ import { site } from "@/content/site";
 
 const problems = [
   {
-    icon: PhoneMissed,
-    title: "Leads fall through the cracks",
-    body: "A call comes in while you're up a ladder. The voicemail gets buried, and by Friday they've hired someone else.",
+    icon: Hourglass,
+    title: "A new platform slows you down",
+    body: "New software usually means new processes. Work that already ran fine gets reshuffled to fit someone else's screens.",
   },
   {
-    icon: CalendarX2,
-    title: "Follow-ups get missed",
-    body: "You sent the quote. You meant to check in. Three weeks later, nobody has, and the job's gone cold.",
+    icon: GraduationCap,
+    title: "Your team takes time to learn it",
+    body: "Your office and your technicians have to learn a new way to do jobs they already know how to do.",
   },
   {
-    icon: FileWarning,
-    title: "Customer info is everywhere",
-    body: "Notes in your phone, history in a spreadsheet, the last invoice in your email. Finding anything means calling the office.",
+    icon: TrendingDown,
+    title: "Your business suffers",
+    body: "While everyone catches up, calls wait, schedules slip and invoices go out late. Your customers notice.",
   },
 ];
 
 const deliverables = [
   {
-    icon: ClipboardList,
-    title: "A simple CRM",
-    body: "Leads, customers, quotes, follow-ups and your day's priorities in one place, on your phone or computer.",
+    icon: CalendarClock,
+    title: "Scheduling and dispatch",
+    body: "Set up the way you want it. Custom software that follows how you book jobs, assign crews and plan the day.",
   },
   {
-    icon: SlidersHorizontal,
-    title: "Set up the way you work",
-    body: "Your stages, your job types, the details you track. We shape it around how you already sell and schedule.",
+    icon: Users,
+    title: "Customer management (CRM)",
+    body: "Everything about your customers in one place: contact details, conversations and full service history.",
   },
   {
-    icon: Plug,
-    title: "Your tools, connected",
-    body: "Email, calendar, accounting and website forms from our supported list, connected and tested for you.",
+    icon: Receipt,
+    title: "Estimates and invoicing",
+    body: "Go from estimate to approved job to invoice without typing the same details twice.",
   },
   {
-    icon: DatabaseZap,
-    title: "Your data, moved over",
-    body: "From spreadsheets, another CRM or your phone's contacts. Cleaned up, de-duplicated and checked with you.",
+    icon: HardHat,
+    title: "Field operations",
+    body: "The right information for your technicians, and the tools they need to get the job done on site.",
   },
   {
-    icon: GraduationCap,
-    title: "Your team, trained",
-    body: "Live sessions for you and your crew, using your real customers. Not a video library and a good-luck email.",
+    icon: Workflow,
+    title: "Workflows and automation",
+    body: "Take the repetitive tasks off your team's plate, like reminders, follow-ups and status updates.",
   },
   {
-    icon: LifeBuoy,
-    title: "A person after launch",
-    body: "The same launch lead checks in through your first weeks. After that, support from people who know your setup.",
+    icon: LayoutDashboard,
+    title: "Integrated business intelligence",
+    body: "We connect the tools you already use and pull that information into one dashboard, so you can see how the business is doing.",
   },
 ];
 
@@ -122,14 +122,13 @@ const commitments = [
   },
   {
     icon: Handshake,
-    title: "Support from people",
+    title: "Support from our people",
     body: `Call us ${site.supportHours}. Same-day call-backs for anything stopping your team from working.`,
   },
   {
     icon: BadgeDollarSign,
-    title: "Pricing on the page",
-    body: "What you pay each month and what setup costs are on our pricing page. No need to ask sales for the basics.",
-    link: { href: "/pricing", label: "See pricing" },
+    title: "Custom pricing we stand behind",
+    body: "Your price is based on what you need, and you'll have it in writing before we build anything.",
   },
   {
     icon: Shapes,
@@ -148,16 +147,16 @@ export default function Home() {
           aria-hidden
           className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]"
         />
-        <Container className="relative grid items-center gap-10 pt-12 pb-10 sm:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-8 lg:pt-20 lg:pb-16">
+        <Container className="relative grid grid-cols-1 items-center gap-10 pt-12 pb-10 sm:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-8 lg:pt-20 lg:pb-16">
           <div>
-            <Eyebrow className="mb-4">For roofing, plumbing, HVAC, cleaning and other service businesses</Eyebrow>
+            <Eyebrow className="mb-4">Field service management, reimagined around you</Eyebrow>
             <h1 className="text-[2.6rem] leading-[1.04] font-bold text-ink sm:text-6xl">
-              Finally, a CRM that works the way you do.
+              Your business. Your way. Your software.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">
-              Simple, affordable customer management—with your data moved over, your
-              existing tools connected, and your team trained. We help you get up and
-              running in as little as one week.
+              We build software based on the way your business actually works. Your
+              workflows, your people and your processes, all in one platform made
+              specifically for you.
             </p>
             <div className="mt-8">
               <HeroActions location="home-hero" />
@@ -208,9 +207,9 @@ export default function Home() {
       <Section tone="sand" labelledBy="problems-heading">
         <SectionHeading
           id="problems-heading"
-          eyebrow="Sound familiar?"
-          title="You're great at the work. The paperwork is another story."
-          intro="Most service businesses don't lose jobs because of the work. They lose them in the gaps between the call, the quote and the follow-up."
+          eyebrow="A Familiar Problem, Solved!"
+          title="Software should solve problems, not create new ones."
+          intro="You spent years figuring out what works for your business. You shouldn't have to rebuild your business around your software. Your software should be built around your business."
         />
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {problems.map((p) => (
@@ -224,9 +223,11 @@ export default function Home() {
           ))}
         </div>
         <p className="mt-10 max-w-2xl text-lg text-ink">
-          <strong className="font-semibold">A CRM fixes all three, once it&apos;s set up.</strong>{" "}
+          <strong className="font-semibold">
+            The right custom FSM sets you up for success, now and into the future.
+          </strong>{" "}
           <span className="text-ink-soft">
-            Setting it up is the part most owners never get around to. That&apos;s the part we do with you.
+            That&apos;s field service management software shaped to your business, not the other way around.
           </span>
         </p>
       </Section>
@@ -237,7 +238,7 @@ export default function Home() {
           id="get-heading"
           eyebrow="What you actually get"
           title="The software, and the setup done with you."
-          intro="Everything you need to stay on top of customers. Nothing you'll never use."
+          intro="Everything you need to run your jobs, your team and your customers, built around how you already work."
         />
         <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {deliverables.map((d) => (
@@ -254,7 +255,7 @@ export default function Home() {
         </div>
         <div className="mt-12">
           <TextLink href="/features" track="home-get:features">
-            See what the CRM does day to day
+            See what we can do day to day
           </TextLink>
         </div>
       </Section>
@@ -265,12 +266,12 @@ export default function Home() {
           <SectionHeading
             id="apart-heading"
             eyebrow="How we're different"
-            title="All the CRM you need. None of the setup headaches."
-            intro="Most CRM websites tell you what the software can do. We think it matters just as much what you won't have to do."
+            title="The FSM components you need. None of the stuff you don't."
+            intro="Most FSMs make your team adapt to their technology. We flip that and adapt to you, so you get an FSM that actually works for you."
           />
           <div className="overflow-hidden rounded-2xl border border-line">
             <div className="grid grid-cols-2 bg-sand text-sm font-semibold">
-              <p className="px-4 py-3 text-muted sm:px-5">On your own with most CRMs</p>
+              <p className="px-4 py-3 text-muted sm:px-5">On your own with most FSMs</p>
               <p className="border-l border-line px-4 py-3 text-ink sm:px-5">With {site.name}</p>
             </div>
             <ul className="divide-y divide-line">
@@ -318,7 +319,7 @@ export default function Home() {
           id="product-heading"
           eyebrow="A look inside"
           title="Simple enough to use from the truck."
-          intro="Four screens do most of the work. Here's what each one is for."
+          intro="Four screens do most of the work, with all of the information your technicians need, when they need it."
         />
         <div className="mt-12">
           <ProductTour
@@ -363,7 +364,7 @@ export default function Home() {
                 id: "follow-ups",
                 label: "Follow-ups",
                 title: "Follow-ups that don't depend on memory",
-                body: "Set a reminder in two taps, or let the CRM add them for you, like a check-in when a quote's been quiet for a week.",
+                body: "Set a reminder in two taps, or let the software add them for you, like a check-in when a quote's been quiet for a week.",
                 points: ["Automatic nudges", "Yearly reminders", "Message templates"],
                 panel: (
                   <AppFrame active="follow-ups" label="Product preview: follow-ups grouped by overdue, today and coming up.">

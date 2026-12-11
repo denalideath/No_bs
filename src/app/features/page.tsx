@@ -15,7 +15,7 @@ import { CheckList, Container, Eyebrow, TextLink, cn } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Features: the everyday jobs, made easier",
   description:
-    "Catch every lead, track every quote, follow up on time and keep every customer's history in one place. A simple CRM built for service businesses.",
+    "Catch every lead, track every quote, follow up on time and keep every customer's history in one place. Custom field service software, built around how you work.",
 };
 
 type Feature = {
@@ -32,7 +32,7 @@ const features: Feature[] = [
     id: "today",
     eyebrow: "Every morning",
     title: "Know who to call today.",
-    body: "Open the CRM and the day is already sorted: overdue follow-ups first, then quotes to chase, then new leads. Tick them off as you go.",
+    body: "Open the app and the day is already sorted: overdue follow-ups first, then quotes to chase, then new leads. Tick them off as you go.",
     points: [
       "A short list, in the order it matters",
       "Overdue items can't hide",
@@ -68,7 +68,7 @@ const features: Feature[] = [
     id: "follow-ups",
     eyebrow: "Staying in touch",
     title: "Follow-ups that don't rely on memory.",
-    body: "Set a reminder in two taps, or let the CRM add one for you: a nudge when a quote's been quiet a week, or a yearly reminder for past customers.",
+    body: "Set a reminder in two taps, or let the software add one for you: a nudge when a quote's been quiet a week, or a yearly reminder for past customers.",
     points: [
       "Automatic nudges on quiet quotes",
       "Yearly and seasonal reminders",
@@ -104,7 +104,7 @@ export default function FeaturesPage() {
       <PageHero
         eyebrow="Features"
         title="The everyday jobs, made easier."
-        intro="Not a tour of settings. Just the things you and your team do every day, and how the CRM makes each one easier."
+        intro="Not a tour of settings. Just the things you and your team do every day, and how the software makes each one easier."
       >
         <HeroActions location="features-hero" />
       </PageHero>
@@ -154,11 +154,11 @@ export default function FeaturesPage() {
           <div className="flex flex-col gap-5 rounded-2xl bg-cream p-6 sm:flex-row sm:items-start sm:p-8">
             <Info aria-hidden className="size-6 shrink-0 text-sky-ink" />
             <div>
-              <h2 className="text-xl font-bold text-ink">What it isn&apos;t (and why that&apos;s fine)</h2>
+              <h2 className="text-xl font-bold text-ink">Already have tools you like?</h2>
               <p className="mt-2 max-w-3xl leading-relaxed text-ink-soft">
-                We focus on customers, leads, quotes and follow-ups, and do them well. For crew
-                dispatch, invoicing and payments, we connect to the tools you already use rather than
-                asking you to replace them.
+                Scheduling, dispatch, estimates and invoicing can all be part of what we build for
+                you. If you&apos;d rather keep a tool you already use, check our supported list and
+                we&apos;ll connect it during your launch.
               </p>
               <div className="mt-4">
                 <TextLink href="/integrations">See what we connect to</TextLink>

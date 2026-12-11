@@ -11,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/switching",
     "/industries",
     ...industries.map((i) => `/industries/${i.slug}`),
-    "/pricing",
     "/customer-stories",
     "/book-a-demo",
   ];

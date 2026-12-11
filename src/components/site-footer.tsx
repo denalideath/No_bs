@@ -12,7 +12,7 @@ export function SiteFooter() {
           <div className="max-w-sm">
             <Logo invert />
             <p className="mt-4 text-white/70">
-              The CRM for service businesses, set up with you—not left to you.
+              Field service management software, built around the way you work.
             </p>
             <a
               href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}

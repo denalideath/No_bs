@@ -14,12 +14,12 @@ export function SiteHeader() {
             <NavLinks />
           </Suspense>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <ButtonLink
             href="/book-a-demo"
             size="md"
             track="header:book-demo"
-            className="hidden min-[360px]:inline-flex"
+            className="hidden shrink-0 whitespace-nowrap min-[360px]:inline-flex"
           >
             Book a demo
           </ButtonLink>

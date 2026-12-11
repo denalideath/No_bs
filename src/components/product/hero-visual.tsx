@@ -7,7 +7,7 @@ import { TodayMock } from "@/components/product/mocks";
  */
 export function HeroVisual() {
   return (
-    <div className="relative mx-auto max-w-xl pt-6 pb-16 sm:pb-20 lg:mr-0 lg:pl-6">
+    <div className="relative mx-auto w-full max-w-xl pt-6 pb-16 sm:pb-20 lg:mr-0 lg:pl-6">
       <TodayMock />
 
       {/* Launch lead card */}

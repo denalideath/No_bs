@@ -1,6 +1,6 @@
-# NO BS: CRM website
+# Service as a Software: field service software website
 
-Marketing site for NO BS, an approachable CRM for service businesses, built
+Marketing site for Service as a Software, custom field service management (FSM) software, built
 from the November 2026 website strategy. **Next.js 16** (App Router, Cache
 Components), **Tailwind CSS v4**, TypeScript.
 
@@ -29,11 +29,10 @@ Copy `.env.example` to `.env.local` and fill in:
 | --- | --- |
 | `/` | Explain the offer and earn a demo (the 7-part homepage flow) |
 | `/how-it-works` | The day-by-day, seven-day launch plan |
-| `/features` | Everyday jobs the CRM makes easier |
+| `/features` | Everyday jobs the software makes easier |
 | `/integrations` | Supported, in-progress and **not yet supported** tools |
 | `/switching` | Migration process and honest limits |
-| `/industries`, `/industries/[slug]` | Roofing, plumbing, HVAC, cleaning |
-| `/pricing` | Monthly plans plus what the launch package includes and excludes |
+| `/industries`, `/industries/[slug]` | Irrigation, roofing, plumbing, HVAC, cleaning |
 | `/customer-stories` | Honest "coming soon" state until real, permitted stories exist |
 | `/book-a-demo` | Booking form with the three conversion paths (`?path=new\|switching\|comparing`) |
 
@@ -46,7 +45,6 @@ All copy that's likely to change lives in `src/content/`:
 - `industries.ts`: industry pages (add an entry to add a page)
 - `integrations.ts`: integrations list and statuses
 - `migration.ts`: what moves, how, and what doesn't
-- `pricing.ts`: plans, launch packages, exclusions
 - `stories.ts`: customer stories (empty until you have real ones)
 
 Product previews (`src/components/product/`) are built in code with sample data
@@ -69,7 +67,6 @@ The strategy says to prove things before promising them. These are
 **placeholders** that need confirming:
 
 - [ ] Final logo and phone number (`site.ts`, `logo.tsx`, `icon.svg`)
-- [ ] Pricing, launch-package fees and limits (`pricing.ts`). Test they cover real onboarding costs.
 - [ ] Integration list and statuses (`integrations.ts`)
 - [ ] Migration scope, sources and limits (`migration.ts`)
 - [ ] The seven-day timings and "about four hours of your time" (`launch-plan.ts`, homepage, How it works), confirmed by pilots

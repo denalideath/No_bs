@@ -6,9 +6,9 @@ import { Section, SectionHeading } from "@/components/ui";
 import { industries, otherTrades } from "@/content/industries";
 
 export const metadata: Metadata = {
-  title: "Industries: a CRM for roofing, plumbing, HVAC and cleaning",
+  title: "Industries: field service software for irrigation, roofing, plumbing, HVAC and cleaning",
   description:
-    "A CRM set up for the way your trade works, with your stages, your job details and your busy seasons.",
+    "Field service software set up for the way your trade works, with your stages, your job details and your busy seasons.",
 };
 
 export default function IndustriesPage() {
@@ -17,7 +17,7 @@ export default function IndustriesPage() {
       <PageHero
         eyebrow="Industries"
         title="Built for businesses that do the work on site."
-        intro="Every trade sells and schedules a little differently. We set up your CRM with the stages, details and reminders your kind of work needs."
+        intro="Every trade sells and schedules a little differently. We set up your FSM with the stages, details and reminders your kind of work needs."
       />
 
       <Section labelledBy="trades-heading">

@@ -7,7 +7,7 @@ import { DemoForm } from "./demo-form";
 export const metadata: Metadata = {
   title: "Book a demo: a short working session about your business",
   description:
-    "Book a 30-minute working session. Tell us how your business runs and see the CRM set up for it, with a straight answer on timeline and price.",
+    "Book a 30-minute working session. Tell us how your business runs and see field service software set up for it, with a straight answer on timeline and price.",
 };
 
 const agenda = [
@@ -18,13 +18,13 @@ const agenda = [
   },
   {
     time: "15 min",
-    title: "Your CRM, your way",
-    body: "We show you the CRM set up for your kind of work, not a generic tour.",
+    title: "Your software, your way",
+    body: "We show you an FSM set up for your kind of work, not a generic tour.",
   },
   {
     time: "5 min",
     title: "A straight answer",
-    body: "Which plan fits, what your launch would cost, and how long it would really take.",
+    body: "What we'd build for you, what it would cost, and how long it would really take.",
   },
 ];
 
@@ -42,8 +42,8 @@ export default function BookDemoPage() {
             A short working session about your business.
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-            30 minutes with someone who&apos;ll ask how you run things, then show you how the CRM
-            would fit. Not a canned product tour.
+            30 minutes with someone who&apos;ll ask how you run things, then show you how our
+            field service software would fit. Not a canned product tour.
           </p>
 
           <h2 className="mt-10 font-display text-lg font-bold text-ink">What we&apos;ll cover</h2>

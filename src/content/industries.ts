@@ -20,12 +20,71 @@ export type Industry = {
 
 export const industries: Industry[] = [
   {
+    slug: "irrigation",
+    name: "Irrigation",
+    trade: "irrigation companies",
+    business: "Clearwater Irrigation",
+    card: "Keep spring start-ups, repairs and winterizations booked and on schedule.",
+    headline: "Software for irrigation companies that keeps every season on schedule.",
+    intro:
+      "Start-ups all land in spring and blowouts all land in fall. Keep every system, visit and install quote in one place, and know who's due before they call you.",
+    pains: [
+      {
+        title: "Everyone calls the same week",
+        body: "The first warm spell and the first frost warning fill the phones, and some customers never get a slot.",
+      },
+      {
+        title: "System details live in someone's head",
+        body: "Zone counts, controller settings and valve locations are known by one technician, on a different job.",
+      },
+      {
+        title: "Install quotes go quiet",
+        body: "You walk the property, design the system and send a price. Then the season gets busy and nobody follows up.",
+      },
+    ],
+    pipeline: [
+      {
+        name: "New request",
+        cards: [
+          { title: "T. Nguyen", sub: "Zone 4 won't shut off", flag: { tone: "brand", label: "Urgent" } },
+          { title: "Maple Ridge HOA", sub: "Spring start-up" },
+        ],
+      },
+      {
+        name: "Site visit",
+        cards: [{ title: "Sullivan home", sub: "New system, 6 zones", flag: { tone: "amber", label: "Wed" } }],
+      },
+      {
+        name: "Quote sent",
+        cards: [
+          { title: "80 Birch Lane", sub: "Full install, 8 zones", value: "$6,400", flag: { tone: "brand", label: "7 days" } },
+          { title: "Parkside Offices", sub: "Smart controller upgrade", value: "$1,950" },
+        ],
+      },
+      {
+        name: "Scheduled",
+        cards: [{ title: "Adams residence", sub: "Drip line, garden beds", value: "$1,200", flag: { tone: "sky", label: "Mon" } }],
+      },
+      {
+        name: "Seasonal service",
+        cards: [{ title: "62 active customers", sub: "18 due for winterization", flag: { tone: "sky", label: "October" } }],
+      },
+    ],
+    setup: [
+      "System details on every property: zones, controller, valve and backflow locations",
+      "Automatic spring start-up and fall winterization reminders",
+      "Backflow test due dates tracked for each property",
+      "Follow-ups on every install quote that goes quiet",
+    ],
+    commonSources: ["Spreadsheets", "Paper service sheets", "Your phone's contacts", "Field-service software exports"],
+  },
+  {
     slug: "roofing",
     name: "Roofing",
     trade: "roofers",
     business: "Whitfield Roofing",
     card: "Keep storm-season leads, inspections and insurance estimates moving.",
-    headline: "A CRM for roofers that keeps every estimate moving.",
+    headline: "Software for roofers that keeps every estimate moving.",
     intro:
       "Storm season brings fifty calls in a week. Insurance jobs take weeks to close. Keep every lead, inspection and estimate in one place, and know exactly who to call next.",
     pains: [
@@ -84,7 +143,7 @@ export const industries: Industry[] = [
     trade: "plumbers",
     business: "Brightwater Plumbing",
     card: "Separate emergency calls from quoted jobs, and remember every customer.",
-    headline: "A CRM for plumbers that remembers every customer, so you don't have to.",
+    headline: "Software for plumbers that remembers every customer, so you don't have to.",
     intro:
       "Emergency calls, quoted jobs and repeat customers all need different handling. Keep them straight, follow up on every quote, and know a customer's history before you knock on the door.",
     pains: [
@@ -143,7 +202,7 @@ export const industries: Industry[] = [
     trade: "HVAC companies",
     business: "Northpoint Heating & Air",
     card: "Turn one-time repairs into maintenance customers who come back every year.",
-    headline: "A CRM for HVAC companies that turns one-time repairs into yearly customers.",
+    headline: "Software for HVAC companies that turns one-time repairs into yearly customers.",
     intro:
       "The repair pays today. The maintenance plan and the replacement pay for years. Track equipment, send tune-up reminders on time, and follow up on every replacement quote.",
     pains: [
@@ -199,7 +258,7 @@ export const industries: Industry[] = [
     trade: "cleaning businesses",
     business: "Fresh Start Cleaning Co.",
     card: "Win more walk-through quotes, and keep recurring clients happy.",
-    headline: "A CRM for cleaning businesses that keeps recurring clients happy and new quotes moving.",
+    headline: "Software for cleaning businesses that keeps recurring clients happy and new quotes moving.",
     intro:
       "Your best clients book every week. Your growth comes from walk-throughs that turn into contracts. Keep client preferences in one place and follow up on every quote you give.",
     pains: [

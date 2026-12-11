@@ -134,7 +134,7 @@ export function DemoForm() {
           {[
             "We'll email you to pick a time for your 30-minute working session.",
             "Before the call, we'll look at what you told us about your business.",
-            "On the call, you'll see the CRM set up for your kind of work, and get a straight answer on timeline and price.",
+            "On the call, you'll see an FSM set up for your kind of work, and get a straight answer on timeline and price.",
           ].map((step, i) => (
             <li key={step} className="flex gap-3">
               <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-sand font-display text-sm font-bold text-ink">
@@ -332,7 +332,7 @@ export function DemoForm() {
           </select>
         </Field>
         {showCrmField ? (
-          <Field id="currentCrm" label="Which CRM do you use now?" optional className="sm:col-span-2">
+          <Field id="currentCrm" label="Which FSM or CRM do you use now?" optional className="sm:col-span-2">
             <input
               id="currentCrm"
               name="currentCrm"

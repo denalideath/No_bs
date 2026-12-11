@@ -27,7 +27,7 @@ export const launchSteps: LaunchStep[] = [
       "List the tools you want connected and the data you want moved",
       "Agree a written launch plan, with dates, before anything is built",
     ],
-    youDo: ["Join the call", "Share a sample of your current spreadsheet or CRM export"],
+    youDo: ["Join the call", "Share a sample of your current spreadsheet or software export"],
     yourTime: "About 1 hour",
   },
   {
@@ -35,7 +35,7 @@ export const launchSteps: LaunchStep[] = [
     day: "Day 2",
     title: "Setup",
     summary:
-      "We build your CRM: your pipeline stages, the fields you care about, job types and user accounts.",
+      "We build your FSM: your job stages, the fields you care about, job types and user accounts.",
     weDo: [
       "Set up your stages in your words (\"Estimate sent\", not \"Opportunity stage 3\")",
       "Add the custom fields you need, like claim numbers or equipment details",
@@ -103,7 +103,7 @@ export const launchSteps: LaunchStep[] = [
 ];
 
 export const launchEligibility = [
-  "Your customer data is mostly in one place, like a spreadsheet or one other CRM",
+  "Your customer data is mostly in one place, like a spreadsheet or one other system",
   "The tools you want connected are on our supported list",
   "Your team can make time for one 45-minute training session",
   "Someone can check a sample of the imported data within a day",
