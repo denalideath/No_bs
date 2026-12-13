@@ -17,7 +17,7 @@ import {
   Workflow,
   X,
 } from "lucide-react";
-import { HeroVisual } from "@/components/product/hero-visual";
+import { HomeHero } from "@/components/home/home-hero";
 import {
   CustomerView,
   FollowUpsView,
@@ -26,18 +26,15 @@ import {
 } from "@/components/product/mocks";
 import { AppFrame } from "@/components/product/app-frame";
 import { ProductTour } from "@/components/product/product-tour";
-import { CtaBand, HeroActions, WeekTimeline } from "@/components/sections";
+import { CtaBand, WeekTimeline } from "@/components/sections";
 import {
   ButtonLink,
   Card,
-  Container,
-  Eyebrow,
   IconBadge,
   Section,
   SectionHeading,
   TextLink,
 } from "@/components/ui";
-import { industries } from "@/content/industries";
 import { site } from "@/content/site";
 
 const problems = [
@@ -141,148 +138,104 @@ const commitments = [
 export default function Home() {
   return (
     <>
-      {/* 1. First screen */}
-      <section className="relative overflow-hidden border-b border-line">
-        <div
-          aria-hidden
-          className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]"
-        />
-        <Container className="relative grid grid-cols-1 items-center gap-10 pt-12 pb-10 sm:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-8 lg:pt-20 lg:pb-16">
-          <div>
-            <Eyebrow className="mb-4">Field service management, reimagined around you</Eyebrow>
-            <h1 className="text-[2.6rem] leading-[1.04] font-bold text-ink sm:text-6xl">
-              Your business. Your way. Your software.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">
-              We build software based on the way your business actually works. Your
-              workflows, your people and your processes, all in one platform made
-              specifically for you.
-            </p>
-            <div className="mt-8">
-              <HeroActions location="home-hero" />
-            </div>
-            <ul className="mt-8 grid gap-2.5 text-ink-soft sm:grid-cols-3 sm:gap-4">
-              {["Your data moved for you", "Your tools connected", "Your team trained"].map(
-                (item) => (
-                  <li key={item} className="flex items-center gap-2 text-[0.95rem] font-medium">
-                    <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-pine-100 text-pine-700">
-                      <Check aria-hidden className="size-3.5" strokeWidth={3} />
-                    </span>
-                    {item}
-                  </li>
-                ),
-              )}
-            </ul>
-          </div>
-          <HeroVisual />
-        </Container>
-        <div className="relative border-t border-line bg-white/70">
-          <Container className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:gap-6">
-            <p className="shrink-0 text-sm font-semibold text-muted">Set up for your trade:</p>
-            <ul className="flex flex-wrap gap-2">
-              {industries.map((i) => (
-                <li key={i.slug}>
-                  <Link
-                    href={`/industries/${i.slug}`}
-                    className="inline-flex rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold text-ink-soft hover:border-brand-200 hover:text-brand-700"
-                  >
-                    {i.name}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link
-                  href="/industries"
-                  className="inline-flex rounded-full px-3.5 py-1.5 text-sm font-semibold text-brand-700 hover:underline"
-                >
-                  + other trades
-                </Link>
-              </li>
-            </ul>
-          </Container>
-        </div>
-      </section>
+      <HomeHero />
 
+      <div className="dusk-sky">
       {/* 2. Problems we solve */}
-      <Section tone="sand" labelledBy="problems-heading">
+      <Section
+        tone="cream"
+        labelledBy="problems-heading"
+        className="relative bg-transparent text-white"
+      >
         <SectionHeading
           id="problems-heading"
-          eyebrow="A Familiar Problem, Solved!"
+          invert
+          eyebrow="A familiar problem, solved"
           title="Software should solve problems, not create new ones."
           intro="You spent years figuring out what works for your business. You shouldn't have to rebuild your business around your software. Your software should be built around your business."
         />
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {problems.map((p) => (
-            <Card key={p.title}>
-              <IconBadge>
+        <div className="relative mt-12 grid gap-5 md:grid-cols-3">
+          {problems.map((p, i) => (
+            <Card key={p.title} className="glass-card drift-card shadow-none">
+              <p className="font-mono text-[10px] tracking-[0.18em] text-white/40">0{i + 1}</p>
+              <IconBadge className="mt-4 bg-[#E1E0CC] text-dusk-night ring-white/20">
                 <p.icon aria-hidden />
               </IconBadge>
-              <h3 className="mt-5 text-xl font-bold text-ink">{p.title}</h3>
-              <p className="mt-2 leading-relaxed text-ink-soft">{p.body}</p>
+              <h3 className="mt-5 text-xl font-bold text-white">{p.title}</h3>
+              <p className="mt-2 leading-relaxed text-white/65">{p.body}</p>
             </Card>
           ))}
         </div>
-        <p className="mt-10 max-w-2xl text-lg text-ink">
+        <p className="relative mt-10 max-w-2xl text-lg text-white">
           <strong className="font-semibold">
             The right custom FSM sets you up for success, now and into the future.
           </strong>{" "}
-          <span className="text-ink-soft">
+          <span className="text-white/65">
             That&apos;s field service management software shaped to your business, not the other way around.
           </span>
         </p>
       </Section>
 
       {/* 3. What you actually get */}
-      <Section labelledBy="get-heading">
+      <Section
+        labelledBy="get-heading"
+        className="relative bg-transparent text-white"
+      >
         <SectionHeading
           id="get-heading"
+          invert
           eyebrow="What you actually get"
           title="The software, and the setup done with you."
           intro="Everything you need to run your jobs, your team and your customers, built around how you already work."
         />
-        <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="relative mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {deliverables.map((d) => (
-            <div key={d.title} className="flex gap-4">
-              <IconBadge tone="pine" className="shrink-0">
+            <div key={d.title} className="glass-card drift-card flex gap-4 p-5">
+              <IconBadge tone="pine" className="shrink-0 bg-[#E1E0CC] text-dusk-night ring-0">
                 <d.icon aria-hidden />
               </IconBadge>
               <div>
-                <h3 className="text-lg font-bold text-ink">{d.title}</h3>
-                <p className="mt-1.5 leading-relaxed text-ink-soft">{d.body}</p>
+                <h3 className="text-lg font-bold text-white">{d.title}</h3>
+                <p className="mt-1.5 leading-relaxed text-white/65">{d.body}</p>
               </div>
             </div>
           ))}
         </div>
-        <div className="mt-12">
-          <TextLink href="/features" track="home-get:features">
+        <div className="relative mt-12">
+          <TextLink href="/features" track="home-get:features" className="text-white">
             See what we can do day to day
           </TextLink>
         </div>
       </Section>
 
       {/* How we stand apart */}
-      <Section tone="white" labelledBy="apart-heading" className="border-y border-line">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <Section
+        tone="white"
+        labelledBy="apart-heading"
+        className="relative bg-transparent text-white"
+      >
+        <div className="relative grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <SectionHeading
             id="apart-heading"
+            invert
             eyebrow="How we're different"
             title="The FSM components you need. None of the stuff you don't."
             intro="Most FSMs make your team adapt to their technology. We flip that and adapt to you, so you get an FSM that actually works for you."
           />
-          <div className="overflow-hidden rounded-2xl border border-line">
-            <div className="grid grid-cols-2 bg-sand text-sm font-semibold">
-              <p className="px-4 py-3 text-muted sm:px-5">On your own with most FSMs</p>
-              <p className="border-l border-line px-4 py-3 text-ink sm:px-5">With {site.name}</p>
+          <div className="overflow-hidden border border-white/15">
+            <div className="grid grid-cols-2 font-mono text-[10px] tracking-[0.14em] text-white/50 uppercase">
+              <p className="px-4 py-3 sm:px-5">On your own</p>
+              <p className="border-l border-white/15 px-4 py-3 text-white sm:px-5">With {site.name}</p>
             </div>
-            <ul className="divide-y divide-line">
+            <ul>
               {notYourJob.map((row) => (
                 <li key={row.alone} className="grid grid-cols-2">
-                  <p className="flex gap-2.5 px-4 py-4 text-muted sm:px-5">
-                    <X aria-hidden className="mt-0.5 size-4 shrink-0 text-muted/70" />
+                  <p className="flex gap-2.5 border-t border-white/10 px-4 py-4 text-white/45 sm:px-5">
+                    <X aria-hidden className="mt-0.5 size-4 shrink-0 text-white/30" />
                     <span>{row.alone}</span>
                   </p>
-                  <p className="flex gap-2.5 border-l border-line bg-pine-50/40 px-4 py-4 font-medium text-ink sm:px-5">
-                    <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-pine-600" strokeWidth={3} />
+                  <p className="flex gap-2.5 border-t border-l border-white/10 bg-white/[0.04] px-4 py-4 font-medium text-white sm:px-5">
+                    <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-glow" strokeWidth={3} />
                     <span>{row.withUs}</span>
                   </p>
                 </li>
@@ -293,10 +246,16 @@ export default function Home() {
       </Section>
 
       {/* 4. How the first week works */}
-      <Section tone="sand" id="first-week" labelledBy="week-heading">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <Section
+        tone="sand"
+        id="first-week"
+        labelledBy="week-heading"
+        className="relative bg-transparent text-white"
+      >
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             id="week-heading"
+            invert
             eyebrow="Your first week"
             title="From first call to up and running in about seven days."
             intro="About four hours of your time across the week. We do the rest, and you always know what's happening next."
@@ -305,24 +264,31 @@ export default function Home() {
             The full day-by-day plan
           </ButtonLink>
         </div>
-        <WeekTimeline className="mt-14" />
-        <p className="mt-12 max-w-3xl rounded-xl bg-white/70 px-5 py-4 text-ink-soft">
-          <strong className="font-semibold text-ink">One week is our target for eligible businesses:</strong>{" "}
+        <div className="relative mt-14 dusk-paper p-5 sm:p-8">
+          <WeekTimeline />
+        </div>
+        <p className="relative mt-12 max-w-3xl border border-white/15 px-5 py-4 text-white/70">
+          <strong className="font-semibold text-white">One week is our target for eligible businesses:</strong>{" "}
           mostly one data source, tools on our supported list, and a team that can make time for training.
           If yours needs longer, we&apos;ll give you a dated plan before you sign.
         </p>
       </Section>
 
       {/* 5. A look at the product */}
-      <Section labelledBy="product-heading">
+      <Section
+        labelledBy="product-heading"
+        className="relative bg-transparent text-white"
+      >
         <SectionHeading
           id="product-heading"
+          invert
           eyebrow="A look inside"
           title="Simple enough to use from the truck."
           intro="Four screens do most of the work, with all of the information your technicians need, when they need it."
         />
-        <div className="mt-12">
+        <div className="relative mt-12 dusk-paper p-4 sm:p-8">
           <ProductTour
+            tone="paper"
             tabs={[
               {
                 id: "today",
@@ -375,28 +341,35 @@ export default function Home() {
             ]}
           />
         </div>
-        <p className="mt-8 text-sm text-muted">Product previews shown with sample data.</p>
+        <p className="relative mt-8 font-mono text-[11px] tracking-wide text-white/40">
+          Product previews shown with sample data.
+        </p>
       </Section>
 
       {/* 6. Proof and reassurance */}
-      <Section tone="white" labelledBy="proof-heading" className="border-t border-line">
+      <Section
+        tone="white"
+        labelledBy="proof-heading"
+        className="relative bg-transparent text-white"
+      >
         <SectionHeading
           id="proof-heading"
+          invert
           eyebrow="What we'll stand behind"
           title="Promises we're willing to put in writing."
         />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="relative mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {commitments.map((c) => (
-            <div key={c.title} className="flex flex-col rounded-2xl border border-line bg-cream p-6">
-              <IconBadge tone="ink">
+            <div key={c.title} className="glass-card drift-card flex flex-col p-6">
+              <IconBadge tone="ink" className="bg-[#E1E0CC] text-dusk-night ring-0">
                 <c.icon aria-hidden />
               </IconBadge>
-              <h3 className="mt-5 text-lg font-bold text-ink">{c.title}</h3>
-              <p className="mt-2 leading-relaxed text-ink-soft">{c.body}</p>
+              <h3 className="mt-5 text-lg font-bold text-white">{c.title}</h3>
+              <p className="mt-2 leading-relaxed text-white/65">{c.body}</p>
               {c.link ? (
                 <Link
                   href={c.link.href}
-                  className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-brand-700 hover:underline"
+                  className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-white hover:underline"
                 >
                   {c.link.label}
                   <ArrowRight aria-hidden className="size-4" />
@@ -406,10 +379,10 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="mt-8 grid gap-6 rounded-2xl bg-sand p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div className="glass-card drift-card relative mt-8 grid gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
-            <h3 className="text-2xl font-bold text-ink">Customer stories, as they happen.</h3>
-            <p className="mt-2 max-w-2xl leading-relaxed text-ink-soft">
+            <h3 className="text-2xl font-bold text-white">Customer stories, as they happen.</h3>
+            <p className="mt-2 max-w-2xl leading-relaxed text-white/65">
               We&apos;re launching with a small group of pilot businesses. Their stories will go
               here—real names, real numbers, shared with their permission. We&apos;d rather show you
               nothing than show you something made up.
@@ -419,7 +392,7 @@ export default function Home() {
             <ButtonLink href="/customer-stories" variant="secondary" track="home-proof:stories">
               How we&apos;ll report them
             </ButtonLink>
-            <ButtonLink href="/book-a-demo?path=new" track="home-proof:pilot">
+            <ButtonLink href="/book-a-demo?path=new" track="home-proof:pilot" className="bg-[#E1E0CC] text-black hover:bg-white">
               Ask about the pilot
             </ButtonLink>
           </div>
@@ -428,6 +401,7 @@ export default function Home() {
 
       {/* 7. A simple next step */}
       <CtaBand location="home-cta" />
+      </div>
     </>
   );
 }

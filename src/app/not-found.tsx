@@ -1,19 +1,19 @@
-import { ButtonLink, Container } from "@/components/ui";
+import { PageHero, StageLink, stageGhostClass } from "@/components/sections";
+import { ButtonLink } from "@/components/ui";
 
 export default function NotFound() {
   return (
-    <Container className="py-24 text-center sm:py-32">
-      <p className="font-display text-sm font-bold tracking-wide text-brand-700 uppercase">404</p>
-      <h1 className="mt-3 text-4xl font-bold text-ink sm:text-5xl">This page went missing.</h1>
-      <p className="mx-auto mt-4 max-w-md text-lg text-ink-soft">
-        Unlike your leads will, once you&apos;re set up. Let&apos;s get you back on track.
-      </p>
-      <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-        <ButtonLink href="/">Go to the homepage</ButtonLink>
-        <ButtonLink href="/book-a-demo" variant="secondary">
+    <PageHero
+      eyebrow="404"
+      title="This page went missing."
+      intro="Unlike your leads will, once you're set up. Let's get you back on track."
+    >
+      <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+        <StageLink href="/">Go to the homepage</StageLink>
+        <ButtonLink href="/book-a-demo" size="lg" variant="ghost" className={stageGhostClass}>
           Book a demo
         </ButtonLink>
       </div>
-    </Container>
+    </PageHero>
   );
 }

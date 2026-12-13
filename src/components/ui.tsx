@@ -100,13 +100,13 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <Eyebrow className={cn("mb-3", invert && "text-brand-200")}>{eyebrow}</Eyebrow>
+        <Eyebrow className={cn("mb-3", invert && "text-glow")}>{eyebrow}</Eyebrow>
       ) : null}
       <h2
         id={id}
         className={cn(
-          "text-3xl font-bold leading-tight sm:text-4xl",
-          invert ? "text-white" : "text-ink",
+          "text-3xl leading-[1.05] font-medium sm:text-4xl",
+          invert ? "text-[#E1E0CC]" : "text-ink",
         )}
       >
         {title}
@@ -115,7 +115,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mt-4 text-lg leading-relaxed",
-            invert ? "text-white/75" : "text-ink-soft",
+            invert ? "text-[#E1E0CC]/75" : "text-ink-soft",
           )}
         >
           {intro}
@@ -132,7 +132,7 @@ const buttonBase =
   "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60";
 
 const buttonVariants: Record<ButtonVariant, string> = {
-  primary: "bg-brand-600 text-white shadow-sm hover:bg-brand-700",
+  primary: "bg-[#1e1e1e] text-white shadow-sm hover:bg-black",
   secondary:
     "border border-line-strong bg-white text-ink hover:border-ink/40 hover:bg-cream",
   ghost: "text-ink hover:bg-ink/5",
@@ -234,7 +234,7 @@ export function CheckList({
           <span
             className={cn(
               "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full",
-              invert ? "bg-white/15 text-white" : "bg-pine-100 text-pine-700",
+              invert ? "bg-glow/15 text-glow" : "bg-pine-100 text-pine-700",
             )}
           >
             <Check aria-hidden className="size-3.5" strokeWidth={3} />
@@ -256,7 +256,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-line bg-white p-6 shadow-card sm:p-7",
+        "glass-card p-6 sm:p-7",
         className,
       )}
     >

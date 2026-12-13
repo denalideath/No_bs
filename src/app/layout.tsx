@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { Bricolage_Grotesque, Figtree, JetBrains_Mono, Newsreader } from "next/font/google";
 import { AnalyticsListener } from "@/components/analytics-listener";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -16,6 +16,21 @@ const body = Figtree({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
+});
+
+const serif = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  display: "swap",
+  style: ["normal", "italic"],
+  weight: ["400", "500"],
+});
+
+const mono = JetBrains_Mono({
+  variable: "--font-mono-face",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -39,12 +54,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf7f1",
+  themeColor: "#141217",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${heading.variable} ${body.variable} antialiased`}>
+    <html
+      lang="en"
+      className={`${heading.variable} ${body.variable} ${serif.variable} ${mono.variable} antialiased`}
+    >
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
@@ -53,7 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" className="flex-1">
+        <main id="main" className="dusk-sky flex-1">
           {children}
         </main>
         <SiteFooter />

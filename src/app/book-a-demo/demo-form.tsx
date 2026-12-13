@@ -123,10 +123,10 @@ export function DemoForm() {
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="rounded-3xl border border-line bg-white p-6 shadow-float outline-none sm:p-10"
+        className="rounded-[28px] border border-[#E1E0CC]/25 bg-[#E1E0CC] p-6 text-ink shadow-float outline-none sm:p-10"
       >
         <CheckCircle2 aria-hidden className="size-12 text-pine-600" />
-        <h2 className="mt-4 text-3xl font-bold text-ink">Thanks, {state.firstName}. You&apos;re in.</h2>
+        <h2 className="mt-4 text-3xl leading-[1.05] font-medium text-ink">Thanks, {state.firstName}. You&apos;re in.</h2>
         <p className="mt-3 text-lg leading-relaxed text-ink-soft">
           A real person will be in touch within one business day to find a time that suits you.
         </p>
@@ -170,7 +170,7 @@ export function DemoForm() {
       onSubmit={onSubmit}
       onFocusCapture={onFirstInteraction}
       noValidate
-      className="rounded-3xl border border-line bg-white p-6 shadow-float sm:p-8"
+      className="rounded-[28px] border border-[#E1E0CC]/25 bg-[#E1E0CC] p-6 text-ink shadow-float sm:p-8"
     >
       <Suspense fallback={null}>
         <PathFromUrl onPath={setPath} />
