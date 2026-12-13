@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { CtaBand, PageHero } from "@/components/sections";
-import { Section, SectionHeading } from "@/components/ui";
+import { Chapter, CtaBand, PageHero } from "@/components/sections";
+import { SectionHeading } from "@/components/ui";
 import { industries, otherTrades } from "@/content/industries";
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export default function IndustriesPage() {
         intro="Every trade sells and schedules a little differently. We set up your FSM with the stages, details and reminders your kind of work needs."
       />
 
-      <Section labelledBy="trades-heading">
+      <Chapter labelledBy="trades-heading">
         <h2 id="trades-heading" className="sr-only">
           Trades we set up for
         </h2>
@@ -29,22 +29,22 @@ export default function IndustriesPage() {
             <li key={industry.slug}>
               <Link
                 href={`/industries/${industry.slug}`}
-                className="group flex h-full flex-col rounded-2xl border border-line bg-white p-6 shadow-card transition-all hover:-translate-y-0.5 hover:border-brand-200 sm:p-8"
+                className="group flex h-full flex-col glass-card drift-card p-6 transition-all hover:-translate-y-0.5 hover:border-white/40 sm:p-8"
               >
-                <p className="text-sm font-semibold text-brand-700">For {industry.trade}</p>
-                <h3 className="mt-1 text-3xl font-bold text-ink">{industry.name}</h3>
-                <p className="mt-3 text-lg leading-relaxed text-ink-soft">{industry.card}</p>
+                <p className="text-sm font-semibold text-glow">For {industry.trade}</p>
+                <h3 className="mt-1 text-3xl font-bold text-white">{industry.name}</h3>
+                <p className="mt-3 text-lg leading-relaxed text-white/70">{industry.card}</p>
                 <div className="mt-6 flex flex-wrap gap-1.5" aria-label="Example stages">
                   {industry.pipeline.map((stage) => (
                     <span
                       key={stage.name}
-                      className="rounded-full bg-sand px-2.5 py-1 text-xs font-semibold text-ink-soft"
+                      className="rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold text-white/75"
                     >
                       {stage.name}
                     </span>
                   ))}
                 </div>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-6 font-semibold text-brand-700">
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-6 font-semibold text-white">
                   See the {industry.name.toLowerCase()} setup
                   <ArrowRight
                     aria-hidden
@@ -55,12 +55,13 @@ export default function IndustriesPage() {
             </li>
           ))}
         </ul>
-      </Section>
+      </Chapter>
 
-      <Section tone="white" labelledBy="other-heading" className="border-t border-line">
+      <Chapter labelledBy="other-heading">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
           <SectionHeading
             id="other-heading"
+            invert
             eyebrow="Don't see your trade?"
             title="If you quote a job and do it on site, we can probably help."
             intro="The same setup works for many other service businesses. Tell us how yours runs and we'll show you."
@@ -69,14 +70,14 @@ export default function IndustriesPage() {
             {otherTrades.map((t) => (
               <li
                 key={t}
-                className="rounded-full border border-line bg-cream px-4 py-2 font-semibold text-ink-soft"
+                className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-semibold text-white/80"
               >
                 {t}
               </li>
             ))}
           </ul>
         </div>
-      </Section>
+      </Chapter>
 
       <CtaBand location="industries-cta" />
     </>

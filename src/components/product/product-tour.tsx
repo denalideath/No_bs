@@ -16,7 +16,14 @@ export type TourTab = {
  * Tabbed walkthrough of the product. Panels are server-rendered previews
  * passed in as props; this component only handles switching between them.
  */
-export function ProductTour({ tabs }: { tabs: TourTab[] }) {
+export function ProductTour({
+  tabs,
+  tone = "paper",
+}: {
+  tabs: TourTab[];
+  tone?: "paper" | "dark";
+}) {
+  const dark = tone === "dark";
   const [active, setActive] = useState(0);
   const baseId = useId();
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -69,27 +76,43 @@ export function ProductTour({ tabs }: { tabs: TourTab[] }) {
                 onKeyDown={onKeyDown}
                 className={cn(
                   "shrink-0 rounded-xl border text-left transition-colors lg:w-full",
-                  selected
-                    ? "border-brand-200 bg-white shadow-card"
-                    : "border-transparent hover:bg-white/60",
+                  dark
+                    ? selected
+                      ? "border-white/70 bg-white/10"
+                      : "border-transparent hover:bg-white/5"
+                    : selected
+                      ? "border-brand-200 bg-white shadow-card"
+                      : "border-transparent hover:bg-white/60",
                 )}
               >
                 <span className="flex items-center gap-3 px-4 py-3 lg:px-5 lg:py-4">
                   <span
                     className={cn(
                       "flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-bold",
-                      selected ? "bg-brand-600 text-white" : "bg-sand-deep text-ink-soft",
+                      selected
+                        ? "bg-white text-black"
+                        : dark
+                          ? "bg-white/10 text-white/70"
+                          : "bg-sand-deep text-ink-soft",
+                      !dark && selected && "bg-brand-600 text-white",
                     )}
                   >
                     {i + 1}
                   </span>
-                  <span className="font-display text-base font-bold whitespace-nowrap text-ink lg:text-lg">
+                  <span
+                    className={cn(
+                      "font-display text-base font-bold whitespace-nowrap lg:text-lg",
+                      dark ? "text-white" : "text-ink",
+                    )}
+                  >
                     {tab.label}
                   </span>
                 </span>
                 {selected ? (
                   <span className="hidden px-5 pb-5 lg:block">
-                    <span className="block text-ink-soft">{tab.body}</span>
+                    <span className={cn("block", dark ? "text-white/70" : "text-ink-soft")}>
+                      {tab.body}
+                    </span>
                   </span>
                 ) : null}
               </button>
@@ -108,9 +131,16 @@ export function ProductTour({ tabs }: { tabs: TourTab[] }) {
           tabIndex={0}
           className="min-w-0 focus-visible:outline-offset-8"
         >
-          <h3 className="font-display text-2xl font-bold text-ink">{tab.title}</h3>
-          <p className="mt-2 text-ink-soft lg:hidden">{tab.body}</p>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-ink-soft">
+          <h3 className={cn("font-display text-2xl font-bold", dark ? "text-white" : "text-ink")}>
+            {tab.title}
+          </h3>
+          <p className={cn("mt-2 lg:hidden", dark ? "text-white/70" : "text-ink-soft")}>{tab.body}</p>
+          <ul
+            className={cn(
+              "mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm",
+              dark ? "text-white/65" : "text-ink-soft",
+            )}
+          >
             {tab.points.map((p) => (
               <li key={p} className="flex items-center gap-2">
                 <span aria-hidden className="size-1.5 rounded-full bg-brand-500" />

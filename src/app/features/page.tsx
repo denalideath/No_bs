@@ -9,7 +9,7 @@ import {
   ReportsMock,
   TodayMock,
 } from "@/components/product/mocks";
-import { CtaBand, HeroActions, PageHero } from "@/components/sections";
+import { Chapter, CtaBand, HeroActions, PageHero, paperPanel } from "@/components/sections";
 import { CheckList, Container, Eyebrow, TextLink, cn } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -109,14 +109,15 @@ export default function FeaturesPage() {
         <HeroActions location="features-hero" />
       </PageHero>
 
-      <nav aria-label="Features on this page" className="sticky top-16 z-30 border-b border-line bg-cream/95">
+      <div className="relative">
+      <nav aria-label="Features on this page" className="sticky top-16 z-30 border-b border-white/10 bg-dusk-blue/85 backdrop-blur">
         <Container>
           <ul className="scrollbar-none -mx-4 flex gap-1 overflow-x-auto px-4 py-2.5 sm:mx-0 sm:px-0">
             {features.map((f) => (
               <li key={f.id}>
                 <a
                   href={`#${f.id}`}
-                  className="inline-flex rounded-full px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap text-ink-soft hover:bg-ink/5 hover:text-ink"
+                  className="inline-flex rounded-full px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap text-white/65 hover:bg-white/10 hover:text-white"
                 >
                   {f.title.replace(/\.$/, "")}
                 </a>
@@ -127,46 +128,45 @@ export default function FeaturesPage() {
       </nav>
 
       {features.map((f, i) => (
-        <section
+        <Chapter
           key={f.id}
           id={f.id}
-          aria-labelledby={`${f.id}-heading`}
-          className={cn("scroll-mt-28 py-16 sm:py-24", i % 2 === 1 ? "bg-sand" : "bg-cream")}
+          labelledBy={`${f.id}-heading`}
+          className="scroll-mt-28"
         >
-          <Container>
-            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-              <div className={cn(i % 2 === 1 && "lg:order-2")}>
-                <Eyebrow className="mb-3">{f.eyebrow}</Eyebrow>
-                <h2 id={`${f.id}-heading`} className="text-3xl leading-tight font-bold text-ink sm:text-4xl">
-                  {f.title}
-                </h2>
-                <p className="mt-4 text-lg leading-relaxed text-ink-soft">{f.body}</p>
-                <CheckList className="mt-6" items={f.points} />
-              </div>
-              <div className="min-w-0">{f.visual}</div>
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className={cn(i % 2 === 1 && "lg:order-2")}>
+              <Eyebrow className="mb-3 text-glow">{f.eyebrow}</Eyebrow>
+              <h2 id={`${f.id}-heading`} className="text-3xl leading-[1.05] font-medium text-white sm:text-4xl">
+                {f.title}
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-white/70">{f.body}</p>
+              <CheckList className="mt-6" invert items={f.points} />
             </div>
-          </Container>
-        </section>
+            <div className={cn("min-w-0", paperPanel)}>{f.visual}</div>
+          </div>
+        </Chapter>
       ))}
 
-      <section className="border-t border-line bg-white py-14">
-        <Container>
-          <div className="flex flex-col gap-5 rounded-2xl bg-cream p-6 sm:flex-row sm:items-start sm:p-8">
-            <Info aria-hidden className="size-6 shrink-0 text-sky-ink" />
-            <div>
-              <h2 className="text-xl font-bold text-ink">Already have tools you like?</h2>
-              <p className="mt-2 max-w-3xl leading-relaxed text-ink-soft">
-                Scheduling, dispatch, estimates and invoicing can all be part of what we build for
-                you. If you&apos;d rather keep a tool you already use, check our supported list and
-                we&apos;ll connect it during your launch.
-              </p>
-              <div className="mt-4">
-                <TextLink href="/integrations">See what we connect to</TextLink>
-              </div>
+      <Chapter>
+        <div className="flex flex-col gap-5 glass-card drift-card p-6 sm:flex-row sm:items-start sm:p-8">
+          <Info aria-hidden className="size-6 shrink-0 text-white" />
+          <div>
+            <h2 className="text-xl font-medium text-white">Already have tools you like?</h2>
+            <p className="mt-2 max-w-3xl leading-relaxed text-white/70">
+              Scheduling, dispatch, estimates and invoicing can all be part of what we build for
+              you. If you&apos;d rather keep a tool you already use, check our supported list and
+              we&apos;ll connect it during your launch.
+            </p>
+            <div className="mt-4">
+              <TextLink href="/integrations" className="text-white">
+                See what we connect to
+              </TextLink>
             </div>
           </div>
-        </Container>
-      </section>
+        </div>
+      </Chapter>
+      </div>
 
       <CtaBand location="features-cta" title="See these screens with your business in them." />
     </>

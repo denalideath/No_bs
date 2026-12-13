@@ -32,7 +32,7 @@ export function MobileNav() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={panelId}
-        className="flex size-10 items-center justify-center rounded-full text-ink hover:bg-ink/5"
+        className="flex size-10 items-center justify-center rounded-full text-[#E1E0CC] hover:bg-[#E1E0CC]/10"
       >
         {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
         <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
@@ -41,16 +41,16 @@ export function MobileNav() {
       {open ? (
         <div
           id={panelId}
-          className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-line bg-cream"
+          className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-[#E1E0CC]/15 bg-dusk-blue"
         >
           <nav aria-label="Mobile" className="px-4 pt-4 pb-10">
-            <ul className="divide-y divide-line">
+            <ul className="divide-y divide-[#E1E0CC]/15">
               {mainNav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     onClick={close}
-                    className="block py-4 text-lg font-semibold text-ink"
+                    className="block py-4 text-lg font-semibold text-[#E1E0CC]"
                   >
                     {item.label}
                   </Link>
@@ -60,7 +60,7 @@ export function MobileNav() {
                 <Link
                   href="/customer-stories"
                   onClick={close}
-                  className="block py-4 text-lg font-semibold text-ink"
+                    className="block py-4 text-lg font-semibold text-[#E1E0CC]"
                 >
                   Customer stories
                 </Link>
@@ -71,7 +71,10 @@ export function MobileNav() {
                 href={ctas.primary.href}
                 onClick={close}
                 data-track="mobile-nav:primary"
-                className={buttonClasses({ size: "lg", className: "w-full" })}
+                className={buttonClasses({
+                  size: "lg",
+                  className: "w-full bg-[#E1E0CC] text-black hover:bg-white",
+                })}
               >
                 {ctas.primary.label}
               </Link>

@@ -2,10 +2,121 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Compass, Repeat2, Sprout } from "lucide-react";
 import { ButtonLink, Container, Eyebrow, cn } from "@/components/ui";
-import { conversionPaths, ctas, site } from "@/content/site";
+import { WordsPullUp } from "@/components/words-pull-up";
+import { conversionPaths, ctas } from "@/content/site";
 import { launchSteps } from "@/content/launch-plan";
 
+/** Same dark chapter the homepage uses under the sky. */
+export function Chapter({
+  id,
+  labelledBy,
+  className,
+  children,
+}: {
+  id?: string;
+  labelledBy?: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={labelledBy}
+      className={cn("relative py-16 text-white sm:py-24", className)}
+    >
+      <Container className="relative">{children}</Container>
+    </section>
+  );
+}
+
+/** Light inset for product UI, matching the homepage tour and week panel. */
+export const paperPanel = "dusk-paper p-4 sm:p-6";
+
+/**
+ * Corner brackets. Page heroes carry only the top pair and the footer only the
+ * bottom pair, so together they frame the whole page instead of boxing sections.
+ */
+export function TechCorners({ edges = "all" }: { edges?: "all" | "top" | "bottom" }) {
+  const corner = "pointer-events-none absolute z-10 size-8 border-[#E1E0CC]/30 sm:size-11";
+  const top = edges !== "bottom";
+  const bottom = edges !== "top";
+  return (
+    <div aria-hidden>
+      {top ? (
+        <>
+          <span className={`${corner} top-3 left-3 border-t border-l sm:top-5 sm:left-5`} />
+          <span className={`${corner} top-3 right-3 border-t border-r sm:top-5 sm:right-5`} />
+        </>
+      ) : null}
+      {bottom ? (
+        <>
+          <span className={`${corner} bottom-3 left-3 border-b border-l sm:bottom-5 sm:left-5`} />
+          <span className={`${corner} right-3 bottom-3 border-b border-r sm:right-5 sm:bottom-5`} />
+        </>
+      ) : null}
+    </div>
+  );
+}
+
 /* -------------------------------------------------------------- Page hero */
+
+const cream = "#E1E0CC";
+
+export const stageFilm =
+  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4";
+
+/** Full-bleed film behind a dark stage, with the noise and gradient from the reference. */
+export function StageFilm() {
+  return (
+    <>
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-hidden
+        className="absolute inset-0 z-0 h-full w-full object-cover"
+        src={stageFilm}
+      />
+      <div
+        aria-hidden
+        className="noise-overlay pointer-events-none absolute inset-0 z-[1] opacity-[0.7] mix-blend-overlay"
+      />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-black/30 via-transparent to-black/60" />
+    </>
+  );
+}
+
+export function StageLink({
+  href,
+  children,
+  track,
+  className,
+}: {
+  href: string;
+  children: ReactNode;
+  track?: string;
+  className?: string;
+}) {
+  return (
+    <ButtonLink
+      href={href}
+      track={track}
+      className={cn(
+        "group h-auto self-start rounded-full bg-[#E1E0CC] py-1 pr-1 pl-5 text-sm font-medium text-black hover:bg-white sm:text-base",
+        className,
+      )}
+    >
+      {children}
+      <span className="flex size-9 items-center justify-center rounded-full bg-black transition-transform group-hover:scale-110 sm:size-10">
+        <ArrowRight aria-hidden className="size-4" style={{ color: cream }} />
+      </span>
+    </ButtonLink>
+  );
+}
+
+export const stageGhostClass =
+  "justify-start px-1 text-[#E1E0CC] underline decoration-[#E1E0CC]/40 underline-offset-4 hover:bg-transparent hover:text-white";
 
 export function PageHero({
   eyebrow,
@@ -21,34 +132,45 @@ export function PageHero({
   aside?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-line bg-cream">
-      <div aria-hidden className="bg-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
-      <Container className="relative py-14 sm:py-20">
-        <div className={aside ? "grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]" : undefined}>
-          <div className="max-w-2xl">
-            <Eyebrow className="mb-4">{eyebrow}</Eyebrow>
-            <h1 className="text-4xl leading-[1.08] font-bold text-ink sm:text-5xl">{title}</h1>
-            <p className="mt-5 text-lg leading-relaxed text-ink-soft sm:text-xl">{intro}</p>
-            {children ? <div className="mt-8">{children}</div> : null}
-          </div>
-          {aside ? <div className="min-w-0">{aside}</div> : null}
+    <section>
+      {/* The film dissolves into the page's sky rather than fading to a fixed colour. */}
+      <div className="relative flex min-h-[calc(100dvh-4.75rem)] flex-col justify-end overflow-hidden">
+        <div aria-hidden className="absolute inset-0 z-0 bg-dusk-night [mask-image:linear-gradient(to_bottom,black_calc(100%-16rem),transparent)]">
+          <StageFilm />
         </div>
-      </Container>
+        <TechCorners edges="top" />
+        <Container className="relative z-10 grid items-end gap-8 py-10 sm:py-14 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <p className="mb-4 font-mono text-[11px] tracking-[0.16em] text-[#E1E0CC]/70 uppercase">
+              {eyebrow}
+            </p>
+            <h1 className="max-w-5xl text-[clamp(2.6rem,6.2vw,6rem)] leading-[0.9] font-medium tracking-[-0.06em] text-[#E1E0CC]">
+              {typeof title === "string" ? <WordsPullUp text={title} /> : title}
+            </h1>
+          </div>
+          <div className="flex flex-col gap-5 lg:col-span-5 lg:pb-2">
+            <p className="max-w-md text-base leading-snug text-[#E1E0CC]/75 sm:text-lg">{intro}</p>
+            {children}
+            {aside ? <div className="min-w-0">{aside}</div> : null}
+          </div>
+        </Container>
+      </div>
     </section>
   );
 }
 
 export function HeroActions({ location }: { location: string }) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-      <ButtonLink href={ctas.primary.href} size="lg" track={`${location}:primary`} arrow>
+    <div className="flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+      <StageLink href={ctas.primary.href} track={`${location}:primary`}>
         {ctas.primary.label}
-      </ButtonLink>
+      </StageLink>
       <ButtonLink
         href={ctas.secondary.href}
         size="lg"
-        variant="secondary"
+        variant="ghost"
         track={`${location}:secondary`}
+        className={stageGhostClass}
       >
         {ctas.secondary.label}
       </ButtonLink>
@@ -117,16 +239,16 @@ export function ConversionPaths({
             href={`/book-a-demo?path=${path.id}`}
             data-track={`${location}:path-${path.id}`}
             className={cn(
-              "group flex flex-col rounded-2xl border p-6 transition-all hover:-translate-y-0.5",
+              "glass-card drift-card group flex flex-col p-6 transition-colors hover:border-[#E1E0CC]/40",
               invert
-                ? "border-white/15 bg-white/5 hover:border-white/35 hover:bg-white/10"
-                : "border-line bg-white shadow-card hover:border-brand-200",
+                ? "hover:bg-[#E1E0CC]/10"
+                : "hover:bg-[#E1E0CC]/10",
             )}
           >
             <span
               className={cn(
                 "flex size-10 items-center justify-center rounded-lg",
-                invert ? "bg-white/10 text-brand-200" : "bg-brand-50 text-brand-700",
+                invert ? "bg-glow/15 text-glow" : "bg-brand-50 text-brand-700",
               )}
             >
               <Icon aria-hidden className="size-5" />
@@ -153,7 +275,7 @@ export function ConversionPaths({
             <span
               className={cn(
                 "mt-auto inline-flex items-center gap-1.5 pt-6 font-semibold",
-                invert ? "text-brand-200" : "text-brand-700",
+                invert ? "text-glow" : "text-brand-700",
               )}
             >
               {path.cta}
@@ -181,26 +303,16 @@ export function CtaBand({
   location: string;
 }) {
   return (
-    <section className="bg-ink py-16 text-white sm:py-24">
+    <section className="relative py-16 text-white sm:py-28">
       <Container>
         <div className="max-w-2xl">
-          <Eyebrow className="mb-3 text-brand-200">Your next step</Eyebrow>
-          <h2 className="text-3xl leading-tight font-bold sm:text-4xl">{title}</h2>
-          <p className="mt-4 text-lg text-white/75">{intro}</p>
+          <Eyebrow className="mb-3 text-glow">Your next step</Eyebrow>
+          <h2 className="text-3xl leading-[1.05] font-medium text-[#E1E0CC] sm:text-4xl">{title}</h2>
+          <p className="mt-4 text-lg text-[#E1E0CC]/75">{intro}</p>
         </div>
         <div className="mt-10">
           <ConversionPaths location={location} invert />
         </div>
-        <p className="mt-8 text-white/65">
-          Rather talk now? Call{" "}
-          <a
-            className="font-semibold text-white underline underline-offset-4"
-            href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}
-          >
-            {site.phone}
-          </a>
-          . A person picks up.
-        </p>
       </Container>
     </section>
   );
@@ -210,17 +322,17 @@ export function CtaBand({
 
 export function Faq({ items }: { items: { q: string; a: ReactNode }[] }) {
   return (
-    <div className="divide-y divide-line rounded-2xl border border-line bg-white">
+    <div className="glass-card divide-y divide-[#E1E0CC]/15">
       {items.map((item) => (
         <details key={item.q} className="group px-5 sm:px-6">
-          <summary className="flex cursor-pointer items-center justify-between gap-4 py-5 font-display text-lg font-semibold text-ink">
+          <summary className="flex cursor-pointer items-center justify-between gap-4 py-5 font-display text-lg font-semibold text-[#E1E0CC]">
             {item.q}
             <ChevronDown
               aria-hidden
-              className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180"
+              className="size-5 shrink-0 text-[#E1E0CC]/60 transition-transform group-open:rotate-180"
             />
           </summary>
-          <div className="-mt-1 pb-5 leading-relaxed text-ink-soft">{item.a}</div>
+          <div className="-mt-1 pb-5 leading-relaxed text-[#E1E0CC]/75">{item.a}</div>
         </details>
       ))}
     </div>

@@ -11,7 +11,7 @@ function isActive(pathname: string | null, href: string) {
 }
 
 const linkClass =
-  "rounded-full px-3 py-2 text-[0.95rem] font-medium transition-colors hover:bg-ink/5 hover:text-ink";
+  "rounded-full px-3 py-2 text-[0.95rem] font-medium text-[#E1E0CC]/75 transition-colors hover:bg-[#E1E0CC]/10 hover:text-[#E1E0CC]";
 
 /** Desktop navigation with active-page highlighting. */
 export function NavLinks() {
@@ -25,7 +25,7 @@ export function NavLinks() {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={cn(linkClass, active ? "bg-ink/5 text-ink" : "text-ink-soft")}
+            className={cn(linkClass, active && "bg-[#E1E0CC]/10 text-[#E1E0CC]")}
           >
             {item.label}
           </Link>
@@ -40,7 +40,7 @@ export function NavLinksFallback() {
   return (
     <>
       {mainNav.map((item) => (
-        <Link key={item.href} href={item.href} className={cn(linkClass, "text-ink-soft")}>
+        <Link key={item.href} href={item.href} className={linkClass}>
           {item.label}
         </Link>
       ))}
