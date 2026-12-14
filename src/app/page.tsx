@@ -22,6 +22,7 @@ import {
   CustomerView,
   FollowUpsView,
   PipelineView,
+  estimatesPipeline,
   TodayView,
 } from "@/components/product/mocks";
 import { AppFrame } from "@/components/product/app-frame";
@@ -303,14 +304,17 @@ export default function Home() {
                 ),
               },
               {
-                id: "opportunities",
-                label: "Quotes & jobs",
-                title: "Every quote and job, at a glance",
-                body: "See every open quote by stage, what it's worth and how long it's been waiting. Drag a card when things move.",
-                points: ["Your stage names", "Totals per stage", "Stale quotes flagged"],
+                id: "estimates",
+                label: "Estimates, jobs & invoices",
+                title: "Estimate to job to invoice, at a glance",
+                body: "Send the estimate, book the job when they say yes, and invoice when it's done. See what's waiting at each step and what it's worth.",
+                points: ["Estimates become jobs", "Invoices from the job", "Quiet estimates flagged"],
                 panel: (
-                  <AppFrame active="pipeline" label="Product preview: a pipeline board of quotes and jobs by stage.">
-                    <PipelineView />
+                  <AppFrame
+                    active="pipeline"
+                    label="Product preview: estimates, booked jobs, invoices and payments by stage."
+                  >
+                    <PipelineView columns={estimatesPipeline} title="Estimates, jobs & invoices" />
                   </AppFrame>
                 ),
               },

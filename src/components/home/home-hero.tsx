@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import { preload } from "react-dom";
 import Link from "next/link";
 import { CalendarDays, Inbox, Landmark, ListChecks } from "lucide-react";
 import { LogoMark } from "@/components/logo";
@@ -10,6 +11,8 @@ const W = 1440;
 const H = 1036;
 const STORY = 2600;
 const SPLIT = 0.74;
+/** The load-in timeline is skipped: the hero renders finished, and only scrolling animates it. */
+const LOADED = 9;
 
 const CSS = `
 .hx-fit{
@@ -21,7 +24,7 @@ const CSS = `
 .hx-serif{font-family:var(--font-newsreader),Georgia,serif;font-weight:500;letter-spacing:-.045em}
 .hx-mono{font-family:var(--font-mono-face),ui-monospace,monospace;letter-spacing:.04em}
 .hx-hero{
-  position:absolute;left:0;top:0;width:1440px;height:1036px;overflow:visible;
+  position:absolute;left:0;top:0;width:1440px;height:1000px;overflow:visible;
   background:transparent;z-index:2;
 }
 .hx-scene{position:absolute;inset:0;transform-origin:50% 100%}
@@ -78,7 +81,7 @@ const CSS = `
 }
 .hx-badge{
   position:absolute;left:0;right:0;margin:0 auto;top:148px;width:max-content;height:32px;padding:0 12px 0 6px;
-  display:flex;align-items:center;gap:8px;background:#fff;border-radius:7px;z-index:4;opacity:0;
+  display:flex;align-items:center;gap:8px;background:#fff;border-radius:7px;z-index:4;
   font-size:12px;color:#1a1a1a;
 }
 .hx-h1{
@@ -88,7 +91,7 @@ const CSS = `
 .hx-h1 span,.hx-h2 span{display:block}
 .hx-h1 .em,.hx-h2 .em{font-style:italic;font-weight:450}
 .hx-cta{
-  position:absolute;left:0;right:0;top:492px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;
+  position:absolute;left:0;right:0;top:492px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:14px;
 }
 .hx-btn{
   height:56px;padding:0 26px;border-radius:10px;background:#1e1e1e;color:#fff;
@@ -264,6 +267,7 @@ export function HomeHero() {
   const rootRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const fitRef = useRef<HTMLDivElement>(null);
+  preload("/hero/sky.jpg", { as: "image", fetchPriority: "high" });
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -467,20 +471,18 @@ export function HomeHero() {
     let raf = 0;
     let target = 0;
     let current = 0;
-    const t0 = performance.now();
-
-    const tick = (now: number) => {
+    const tick = () => {
       if (narrow()) {
         settle();
         raf = 0;
         return;
       }
-      const t = reduce ? 9 : (now - t0) / 1000;
+      const t = LOADED;
       target = read();
       current += (target - current) * (reduce ? 1 : 0.12);
       if (Math.abs(target - current) < 0.0004) current = target;
       render(t, reduce ? target : current);
-      const moving = !reduce && (t < 2.7 || current !== target);
+      const moving = !reduce && current !== target;
       raf = moving ? requestAnimationFrame(tick) : 0;
     };
 
@@ -494,7 +496,10 @@ export function HomeHero() {
     });
     ro.observe(stage);
     layout();
-    if (!narrow()) render(reduce ? 9 : 0, 0);
+    if (!narrow()) {
+      current = target = read();
+      render(LOADED, current);
+    }
 
     const go = (s: number) => {
       if (narrow()) return;

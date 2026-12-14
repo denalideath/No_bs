@@ -35,9 +35,10 @@ export default function BookDemoPage() {
         eyebrow="Book a demo"
         title="A short working session about your business."
         intro="30 minutes with someone who'll ask how you run things, then show you how our field service software would fit. Not a canned product tour."
+        compact
       />
 
-      <Chapter>
+      <Chapter className="pt-4 sm:pt-8">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <h2 className="font-display text-lg font-bold text-white">What we&apos;ll cover</h2>
@@ -70,7 +71,7 @@ export default function BookDemoPage() {
             </div>
           </div>
 
-          <div className="min-w-0">
+          <div className="order-first min-w-0 lg:order-none">
             <DemoForm />
           </div>
         </div>

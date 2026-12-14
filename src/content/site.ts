@@ -17,6 +17,8 @@ export const site = {
 export const ctas = {
   primary: { label: "See What We Can Build for You", href: "/book-a-demo" },
   secondary: { label: "See How It Works", href: "/how-it-works" },
+  /** The one button at the end of every page: a free assessment, booked from the demo page. */
+  assessment: { label: "Get My Free Assessment", href: "/book-a-demo" },
 } as const;
 
 export const mainNav = [

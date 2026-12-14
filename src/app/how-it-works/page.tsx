@@ -66,7 +66,7 @@ export default function HowItWorksPage() {
         title="Live in as little as a week, with a person beside you the whole way."
         intro="Here's exactly what happens in your first seven days, who does what, and how much of your time it really takes."
       >
-        <HeroActions location="how-hero" />
+        <HeroActions location="how-hero" secondary={false} />
       </PageHero>
 
       {/* Launch lead */}

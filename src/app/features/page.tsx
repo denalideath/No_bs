@@ -8,6 +8,7 @@ import {
   PipelineMock,
   ReportsMock,
   TodayMock,
+  estimatesPipeline,
 } from "@/components/product/mocks";
 import { Chapter, CtaBand, HeroActions, PageHero, paperPanel } from "@/components/sections";
 import { CheckList, Container, Eyebrow, TextLink, cn } from "@/components/ui";
@@ -15,7 +16,7 @@ import { CheckList, Container, Eyebrow, TextLink, cn } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Features: the everyday jobs, made easier",
   description:
-    "Catch every lead, track every quote, follow up on time and keep every customer's history in one place. Custom field service software, built around how you work.",
+    "Catch every lead, move every estimate to a job and an invoice, follow up on time and keep every customer's history in one place. Custom field service software, built around how you work.",
 };
 
 type Feature = {
@@ -53,16 +54,16 @@ const features: Feature[] = [
     visual: <LeadsMock />,
   },
   {
-    id: "pipeline",
-    eyebrow: "Quotes and jobs",
-    title: "See every quote at a glance.",
-    body: "Your quotes and jobs, laid out by stage, in your own words. See what's waiting, what it's worth, and what's gone quiet for too long.",
+    id: "estimates",
+    eyebrow: "Estimates, jobs and invoices",
+    title: "From estimate to job to invoice.",
+    body: "Send the estimate, turn it into a job when the customer says yes, and invoice when the work's done, without typing anything twice. See what's waiting at each step, what it's worth, and which estimates have gone quiet.",
     points: [
-      "Stages named the way you talk",
-      "Totals for each stage",
-      "Quiet quotes flagged automatically",
+      "An accepted estimate becomes a job in one tap",
+      "Invoices built from the job, not retyped",
+      "Quiet estimates and unpaid invoices flagged automatically",
     ],
-    visual: <PipelineMock />,
+    visual: <PipelineMock columns={estimatesPipeline} title="Estimates, jobs & invoices" />,
   },
   {
     id: "follow-ups",

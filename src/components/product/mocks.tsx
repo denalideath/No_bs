@@ -212,15 +212,71 @@ export const defaultPipeline: PipelineColumn[] = [
   },
 ];
 
+/** The estimate → job → invoice flow, for the "Estimates, jobs and invoices" previews. */
+export const estimatesPipeline: PipelineColumn[] = [
+  {
+    name: "Estimate sent",
+    cards: [
+      {
+        title: "1428 Oak St",
+        sub: "Full re-roof",
+        value: "$14,800",
+        flag: { tone: "brand", label: "8 days" },
+      },
+      { title: "Patel residence", sub: "Gutter replacement", value: "$2,350" },
+    ],
+  },
+  {
+    name: "Job booked",
+    cards: [
+      {
+        title: "Gomez family",
+        sub: "Skylight + flashing",
+        value: "$3,100",
+        flag: { tone: "sky", label: "Thu 9am" },
+      },
+      { title: "Lakeview Dental", sub: "Flat roof coating", value: "$9,600" },
+    ],
+  },
+  {
+    name: "Invoiced",
+    cards: [
+      {
+        title: "Rivera home",
+        sub: "Gutter repair",
+        value: "$890",
+        flag: { tone: "amber", label: "Due Fri" },
+      },
+    ],
+  },
+  {
+    name: "Paid",
+    cards: [
+      {
+        title: "Elm Court HOA",
+        sub: "Annual inspection",
+        value: "$4,200",
+        flag: { tone: "pine", label: "Paid" },
+      },
+    ],
+  },
+];
+
 function sumValues(cards: PipelineColumn["cards"]) {
   const total = cards.reduce((acc, c) => acc + Number((c.value ?? "0").replace(/[^\d]/g, "")), 0);
   return total > 0 ? `$${total.toLocaleString("en-US")}` : "—";
 }
 
-export function PipelineView({ columns = defaultPipeline }: { columns?: PipelineColumn[] }) {
+export function PipelineView({
+  columns = defaultPipeline,
+  title = "Jobs & quotes",
+}: {
+  columns?: PipelineColumn[];
+  title?: string;
+}) {
   return (
     <>
-      <ViewHeader kicker="Your stages, your words" title="Jobs & quotes" />
+      <ViewHeader kicker="Your stages, your words" title={title} />
       <div className="scrollbar-none overflow-x-auto">
         <div className="flex gap-2.5 p-3" style={{ minWidth: `${columns.length * 168}px` }}>
           {columns.map((col) => (
@@ -261,10 +317,12 @@ export function PipelineMock({
   columns,
   className,
   business,
+  title,
 }: {
   columns?: PipelineColumn[];
   className?: string;
   business?: string;
+  title?: string;
 }) {
   const stageNames = (columns ?? defaultPipeline).map((c) => c.name).join(", ");
   return (
@@ -274,7 +332,7 @@ export function PipelineMock({
       className={className}
       label={`Product preview: a pipeline board with the stages ${stageNames}. Each card shows a customer, the job and its value.`}
     >
-      <PipelineView columns={columns} />
+      <PipelineView columns={columns} title={title} />
     </AppFrame>
   );
 }
